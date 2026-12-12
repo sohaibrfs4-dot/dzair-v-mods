@@ -324,7 +324,14 @@ dialog .btn{margin:4px}
 <select id="amT" aria-label="النوع"><option>Add-On</option><option>Replace</option><option>ASI</option><option>.NET</option><option>LSPDFR</option><option>Other</option></select>
 <select id="amG" aria-label="نسخة اللعبة"><option>Legacy</option><option>Enhanced</option></select>
 <input id="amV" placeholder="الإصدار (مثال 1.0)" aria-label="الإصدار"><input id="amB" placeholder="صانع المود" aria-label="صانع المود">
-<input id="amD" placeholder="وصف قصير" aria-label="وصف"><input id="amInst" placeholder="طريقة التنصيب (مثال: mods/x64e/levels/gta5/vehicles.rpf)" aria-label="طريقة التنصيب"><input id="amCr" placeholder="شكر / الموديل الأصلي (اختياري)" aria-label="شكر"><label class="f" for="amFile">ملف المود للتحميل (من الكمبيوتر)</label><input id="amFile" type="file" accept=".zip,.rar,.7z,.7zip,.asi,.dll,.oiv,.ytd,.ydd,.ymap,.yft,.rpf" aria-label="ملف المود"><p class="muted">أقصى حجم حالياً 50MB. تقدر كذلك تستعمل رابط تحميل خارجي إذا ما اخترتش ملف.</p><input id="amL" dir="ltr" placeholder="رابط تحميل خارجي https:// (اختياري)" aria-label="رابط التحميل">
+<input id="amD" placeholder="وصف قصير" aria-label="وصف"><input id="amInst" placeholder="طريقة التنصيب (مثال: mods/x64e/levels/gta5/vehicles.rpf)" aria-label="طريقة التنصيب">
+<div class="mod-ai-helper" style="margin:14px 0;padding:14px;border:1px solid #a855f766;border-radius:16px;background:#a855f710">
+ <b style="display:block;margin-bottom:6px">✨ مساعد الذكاء الاصطناعي للمدير فقط</b>
+ <p class="muted" style="font-size:.85rem;margin-bottom:8px">اكتب معلومات إضافية على المود أو محتويات الأرشيف، والذكاء الاصطناعي يقترح البيانات وطريقة التركيب ويعمر الخانات وحدو. راجعها قبل النشر.</p>
+ <textarea id="amAiNotes" rows="3" placeholder="ملاحظات اختيارية: واش يدير المود؟ واش كاين داخل الملف؟ اسم المجلد أو المسار إذا تعرفه..." style="width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px"></textarea>
+ <div class="btns"><button type="button" class="btn" id="amAiFill">✨ عمّر المعلومات بالذكاء الاصطناعي</button><span id="amAiStatus" class="muted" role="status"></span></div>
+</div>
+<input id="amCr" placeholder="شكر / الموديل الأصلي (اختياري)" aria-label="شكر"><label class="f" for="amFile">ملف المود للتحميل (من الكمبيوتر)</label><input id="amFile" type="file" accept=".zip,.rar,.7z,.7zip,.asi,.dll,.oiv,.ytd,.ydd,.ymap,.yft,.rpf" aria-label="ملف المود"><p class="muted">أقصى حجم حالياً 50MB. تقدر كذلك تستعمل رابط تحميل خارجي إذا ما اخترتش ملف.</p><input id="amL" dir="ltr" placeholder="رابط تحميل خارجي https:// (اختياري)" aria-label="رابط التحميل">
 <label class="f" for="amI">صورة المود (من جهازك)</label><input id="amI" type="file" accept="image/*"><label class="f" for="amVid">فيديو معاينة (اختياري، من جهازك)</label><input id="amVid" type="file" accept="video/*"><p class="muted">الملف المختار يتحفظ في تخزين الموقع، ورابطه يولي متاح للتحميل للزوار.</p><label class="f"><input id="amS" type="checkbox" style="width:auto"> مود مميز ⭐</label>
 <div class="btns"><button class="btn fill" id="amAdd">زيد المود</button></div></details>
 <details><summary>⚙️ إعدادات الموقع</summary><input id="asT" placeholder="اسم الموقع" aria-label="اسم الموقع"><input id="asG" placeholder="الوصف تحت العنوان" aria-label="الوصف">
@@ -505,6 +512,37 @@ async function uploadModFile(file){
  const {error}=await sb.storage.from("mods").upload(path,file,{cacheControl:"3600",upsert:false,contentType:file.type||"application/octet-stream"});
  if(error)throw error;const {data}=sb.storage.from("mods").getPublicUrl(path);return data.publicUrl;
 }
+$("amAiFill").onclick=async()=>{
+ if(!OWN||!(await checkAdmin())){toast("هذه الأداة خاصة بمدير الموقع فقط.");return;}
+ const name=$("amN").value.trim(),file=$("amFile").files[0],notes=$("amAiNotes").value.trim();
+ if(!name&&!file&&!notes){toast("اكتب اسم المود أو اختار ملف أو زيد ملاحظات.");return;}
+ const b=$("amAiFill"),status=$("amAiStatus");b.disabled=true;b.textContent="جاري التحليل...";status.textContent="الذكاء الاصطناعي يحضّر اقتراحاته.";
+ const prompt=`أنت مساعد متخصص في تنظيم مودات GTA V وLSPDFR. اقترح بيانات لإضافة مود في مكتبة موقع جزائري.
+المعلومات المتاحة فقط:
+اسم المود: ${name||"غير محدد"}
+اسم الملف المختار: ${file?.name||"لم يتم اختيار ملف"}
+ملاحظات المدير: ${notes||"لا توجد"}
+مهم: أنت لا تستطيع فتح أو فحص محتويات الملف نفسه؛ لا تدّع أنك فحصته. لا تخترع إصداراً أو مطوراً أو مساراً دقيقاً غير مدعوم. إذا لم تعرف معلومة، اتركها فارغة. طريقة التركيب تكون خطوات عامة وآمنة ومختصرة، واذكر بوضوح إذا يلزم معرفة محتويات الأرشيف أو تعليمات صاحب المود قبل تحديد المسار.
+أعد JSON صالحاً فقط دون Markdown بهذه المفاتيح:
+{"name":"","category":"سيارات أو شرطة / LSPDFR أو مابات أو ملابس وشخصيات أو سكريبتات أو جرافيك","type":"Add-On أو Replace أو ASI أو .NET أو LSPDFR أو Other","game":"Legacy أو Enhanced","version":"","author":"","description":"","install":"","credit":""}
+الوصف بالعربية الجزائرية الواضحة. لا تغيّر اسم المود إلى اسم غير مؤكد.`;
+ try{
+  const {data,error}=await sb.functions.invoke("sr-ia",{body:{message:prompt,history:[],mods:[],discord:S.discord}});
+  if(error)throw error;
+  let raw=String(data?.reply||"").trim().replace(/^```(?:json)?\s*/i,"").replace(/\s*```$/,"");
+  const start=raw.indexOf("{"),end=raw.lastIndexOf("}");
+  if(start<0||end<=start)throw new Error("الرد ما كانش بصيغة بيانات مفهومة. عاود المحاولة.");
+  const result=JSON.parse(raw.slice(start,end+1));
+  const put=(id,value)=>{if(value&&$(id)&&!$(id).value.trim())$(id).value=String(value).slice(0,1500);};
+  put("amN",result.name);put("amV",result.version);put("amB",result.author);put("amD",result.description);put("amInst",result.install);put("amCr",result.credit);
+  if(result.category&&CATS.includes(result.category))$("amC").value=result.category;
+  if(["Add-On","Replace","ASI",".NET","LSPDFR","Other"].includes(result.type))$("amT").value=result.type;
+  if(["Legacy","Enhanced"].includes(result.game))$("amG").value=result.game;
+  status.textContent="تم تعمير الخانات الفارغة. راجع المعلومات وطريقة التركيب قبل النشر.";
+  toast("الاقتراحات واجدة؛ راجعها قبل ما تزيد المود.");
+ }catch(e){status.textContent="ما قدرش يكمل التحليل: "+(e.message||"خطأ غير معروف");toast("فشل مساعد الذكاء الاصطناعي.");}
+ finally{b.disabled=false;b.textContent="✨ عمّر المعلومات بالذكاء الاصطناعي";}
+};
 $("amAdd").onclick=async()=>{
  const g=i=>$(i).value.trim().slice(0,500);if(!g("amN"))return toast("اكتب اسم المود");
  const selected=$("amFile").files[0];const external=safe(g("amL"));if(g("amL")&&!external)return toast("رابط التحميل لازم يبدأ بـ https://");if(!selected&&!external)return toast("اختار ملف من الكمبيوتر أو حط رابط تحميل.");
