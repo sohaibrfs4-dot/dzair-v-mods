@@ -260,7 +260,7 @@ $("pgX").onclick = () => $("pg").close(); $("dlX").onclick = () => $("dlD").clos
 applySite(); renderMods(); renderPages();
 
 let OWN = false;
-$(".login").forEach(b => b.onclick = () => $("devD").showModal());
+$$(".login").forEach(b => b.onclick = () => $("devD").showModal());
 $("dvC").replaceChildren(...CATS.map(c => el("option", "", c))); $("dvX").onclick = () => $("devD").close();
 $("dvCopy").onclick = async () => { const g = i => $(i).value.trim().slice(0, 200); if (!g("dvM")) return toast("اكتب اسم المود");
   const t = `🛠️ ${$("dvK").value}\nالاسم: ${g("dvN") || "-"}\nالمود: ${g("dvM")}\nالقسم: ${$("dvC").value}\nالرابط: ${g("dvL") || "-"}\nالوصف: ${g("dvD") || "-"}`;
