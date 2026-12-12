@@ -96,6 +96,144 @@ dialog input,dialog select{margin-bottom:8px}dialog details{padding:12px;margin-
 .stats span{font-weight:700;font-size:clamp(.8rem,2.6vw,1rem)}
 h2::after{content:"";display:block;width:90px;height:4px;margin-top:4px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--accent2) 0 18px,transparent 18px 28px)}
 .grid .card{background-image:radial-gradient(220px circle at var(--mx,-300px) var(--my,-300px),#b14cff33,transparent 70%)}
+
+/* ===== SOHAIB DZ MOD — Ultimate visual refresh (preserves existing app logic) ===== */
+:root{
+ --bg:#080710;--card:#13111f;--text:#f7f3ff;--muted:#aaa1bd;
+ --accent:#a855f7;--accent2:#ec4899;--line:#302642;--nav:#090713d9;
+ --surface:rgba(22,17,35,.78);--glow:rgba(168,85,247,.22);
+}
+body{
+ background:
+  radial-gradient(ellipse at 12% 8%,rgba(168,85,247,.13),transparent 34rem),
+  radial-gradient(ellipse at 88% 34%,rgba(236,72,153,.08),transparent 30rem),
+  var(--bg);
+}
+.wrap{max-width:1180px}
+nav{padding:13px max(20px,calc((100vw - 1180px)/2));border-bottom-color:#ffffff12;box-shadow:0 12px 40px #0002}
+nav .brand{font-size:1.04rem;letter-spacing:1.5px}
+nav img{border:1px solid #ffffff35;box-shadow:0 0 24px #a855f766}
+.links{align-items:center;gap:20px}
+.links a{font-size:.93rem;transition:color .2s,transform .2s}
+.links a:hover{transform:translateY(-2px)}
+header{padding:clamp(58px,8vw,105px) 0 56px;isolation:isolate}
+header::before,header::after{opacity:.24;filter:blur(115px)}
+.hero{gap:clamp(30px,6vw,82px)}
+.hero>div:first-child{max-width:650px}
+h1{letter-spacing:-1.5px;text-shadow:0 12px 45px #a855f722}
+#type{color:#e9d5ff}
+.logo{width:min(420px,78vw);filter:drop-shadow(0 25px 60px #a855f733)}
+.logo img{border:1px solid #ffffff28}
+.btn{border-radius:14px;padding:12px 24px;font-weight:900;letter-spacing:.1px}
+.fill{background:linear-gradient(110deg,#7c3aed,#a855f7 52%,#db2777);box-shadow:0 10px 28px #9333ea35}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 34px #a855f755}
+.ico{border-radius:13px;background:var(--surface);backdrop-filter:blur(12px);transition:.2s}
+.ico:hover{border-color:var(--accent);transform:translateY(-2px)}
+section{padding:clamp(42px,6vw,76px) 0}
+h2{font-size:clamp(1.55rem,3vw,2.15rem);letter-spacing:-.4px}
+.sub{max-width:760px;color:var(--muted)}
+.grid{gap:20px}
+.card,details{
+ background:linear-gradient(145deg,rgba(29,22,43,.94),rgba(16,13,26,.94));
+ border:1px solid #ffffff12;border-radius:22px;padding:23px;
+ box-shadow:0 12px 36px #0002;backdrop-filter:blur(12px);
+}
+.card{position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,#ffffff0b,transparent 42%)}
+.card:hover{transform:translateY(-5px);border-color:#a855f788;box-shadow:0 22px 48px -24px #a855f7aa}
+.grid.mods{grid-template-columns:repeat(auto-fill,minmax(min(100%,275px),1fr));gap:22px}
+.mod img,.mod video{border:1px solid #ffffff18;border-radius:15px;transition:transform .35s,filter .35s}
+.mod:hover img{transform:scale(1.015);filter:saturate(1.12)}
+.mod h3{font-size:1.12rem}
+.mod .desc{color:var(--muted);line-height:1.9}
+.chip{border-radius:999px;padding:6px 16px;background:#a855f710;border-color:#a855f755;transition:.2s}
+.chip:hover,.chip.on{background:linear-gradient(100deg,#9333ea,#c026d3);border-color:transparent;color:#fff;transform:translateY(-1px)}
+input,select{border-radius:14px;background:#0d0a16;border-color:#ffffff20;min-height:48px}
+input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #a855f722;outline:none}
+#q{padding:14px 18px}
+.stats{gap:18px;padding:clamp(22px,4vw,38px);border-radius:26px;background:linear-gradient(125deg,#211238,#32134b 55%,#45133f);box-shadow:0 24px 65px -32px #a855f7aa}
+.stats b{color:#f5d0fe;text-shadow:0 0 28px #e879f966}
+.stats span{color:#f5eaff}
+.track{height:10px;border:1px solid #ffffff12}
+#fill{border-radius:10px}
+.two{gap:22px}
+.team{padding:clamp(20px,4vw,36px);border-radius:26px;background:linear-gradient(135deg,#1b1428,#100d19)}
+.join{border-radius:30px;background:linear-gradient(135deg,#1c1230,#24102b);padding:clamp(28px,5vw,54px);box-shadow:0 25px 70px -40px #c026d3aa}
+.marquee{border-radius:0;margin-inline:calc((1180px - 100vw)/2);padding:11px 0;box-shadow:0 10px 35px #9333ea22}
+footer{border-top:1px solid #ffffff10;margin-top:40px;padding-top:38px}
+#toast{border:1px solid #ffffff35;box-shadow:0 12px 36px #0006}
+dialog{border-radius:24px;box-shadow:0 28px 100px #0009;backdrop-filter:blur(18px)}
+dialog .btn{margin:4px}
+#banner{border-radius:0 0 18px 18px}
+#ownerPg{background:radial-gradient(ellipse at top,#29133f,var(--bg) 60%)}
+#opAct .btn{border-radius:13px}
+#bar{height:3px}
+#glow{opacity:.65}
+::selection{background:#a855f766;color:#fff}
+@media(max-width:800px){
+ .wrap{padding-inline:17px}
+ nav{padding:10px 16px}
+ header{padding-top:48px}
+ .hero{gap:26px}
+ .logo{width:min(310px,72vw)}
+ .stats{gap:8px;padding:20px 8px}
+ .stats b{font-size:clamp(2rem,10vw,3.2rem)}
+}
+@media(max-width:520px){
+ .wrap{padding-inline:15px}
+ .btn{padding:11px 18px}
+ .card,details{padding:18px;border-radius:18px}
+ .grid{gap:13px}
+ .stats{grid-template-columns:1fr;gap:15px}
+ .stats>div{padding:6px 0;border-bottom:1px solid #ffffff18}
+ .stats>div:last-child{border-bottom:0}
+ .team{gap:18px}
+}
+@media(hover:none){.card:hover,.btn:hover{transform:none;box-shadow:none}}
+@media(prefers-reduced-motion:reduce){.card,.btn,.ico,.mod img{transition:none!important}}
+
+
+/* ===== Mod library cards + detail gallery ===== */
+.grid.mods{align-items:stretch}
+.mod.card{padding:0;display:flex;flex-direction:column;min-height:100%;cursor:pointer}
+.mod-cover{position:relative;overflow:hidden;aspect-ratio:16/9;background:linear-gradient(135deg,#24123b,#171020 58%,#35143b);border-bottom:1px solid #ffffff14}
+.mod-cover img{display:block;width:100%;height:100%;object-fit:cover;margin:0;border:0;border-radius:0;transition:transform .45s,filter .45s}
+.mod.card:hover .mod-cover img{transform:scale(1.06);filter:saturate(1.16)}
+.mod-placeholder{display:grid;place-content:center;justify-items:center;gap:4px;color:#e9d5ff;background:radial-gradient(circle at 50% 40%,#9333ea55,transparent 58%),linear-gradient(135deg,#20122f,#100d18)}
+.placeholder-icon{font-size:3rem;line-height:1;text-shadow:0 0 30px #c084fc}
+.placeholder-label{font:900 .75rem Cairo,sans-serif;letter-spacing:3px;color:#d8b4fe}
+.cover-hint{position:absolute;inset:auto 12px 12px auto;padding:5px 12px;border-radius:30px;background:#090713d9;color:#fff;font-size:.78rem;backdrop-filter:blur(8px)}
+.mod-card-body{display:flex;flex:1;flex-direction:column;gap:9px;padding:18px}
+.mod-tags{display:flex;flex-wrap:wrap;gap:7px}
+.mod-tag{font-size:.72rem;font-weight:900;padding:3px 10px;border-radius:30px;color:#f5d0fe;background:#a855f722;border:1px solid #a855f744}
+.muted-tag{color:#c4b5d8;background:#ffffff08;border-color:#ffffff15}
+.mod-title{font-size:1.12rem;line-height:1.55}
+.mod-version,.mod-date{font-size:.78rem;color:var(--muted)}
+.mod-description{color:#c9bfd8;line-height:1.85}
+.mod-card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid #ffffff12;font-size:.78rem}
+.mod-author{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mod-open{color:#e9a8ff;font-weight:900;white-space:nowrap}
+.mod-featured{align-self:flex-start;margin:12px 16px 0}
+.mod-card-body .star{margin:0}
+.mod-download{align-self:flex-start;margin-top:8px}
+.compact-download{font-size:.86rem;padding:8px 16px;margin-top:4px}
+.mod-detail{padding:4px}
+.mod-detail .mod-cover{border-radius:18px;margin-bottom:18px}
+.mod-detail .mod-card-body{padding:clamp(14px,3vw,26px)}
+.mod-detail .mod-title{font-size:clamp(1.45rem,4vw,2rem)}
+.mod-info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.mod-info-item{padding:12px;border:1px solid #ffffff13;background:#ffffff06;border-radius:14px;display:grid;gap:3px}
+.mod-info-item small{color:var(--muted);font-size:.76rem}
+.mod-info-item b{font-size:.9rem;overflow-wrap:anywhere}
+.mod-install{padding:15px;border:1px solid #a855f755;background:#a855f710;border-radius:16px;margin-top:8px}
+.mod-install p{margin-top:6px;white-space:pre-wrap;line-height:1.9}
+.mod-credit{color:var(--muted);font-size:.86rem}
+.mod-video{width:100%;max-height:380px;aspect-ratio:16/9;object-fit:contain;background:#05040a;border-radius:15px;margin:12px 0}
+#mdD{padding:clamp(12px,3vw,24px)}
+#mdD #mdB{max-height:calc(86vh - 90px);overflow:auto;padding:2px}
+#mdD>.btns{position:sticky;bottom:-20px;background:var(--card);padding:12px 0 2px;margin-top:10px}
+@media(max-width:520px){.mod-info-grid{grid-template-columns:1fr 1fr}.mod-card-body{padding:15px}.mod-card-foot{align-items:flex-start;flex-direction:column}}
+
 </style>
 </head>
 <body>
@@ -230,14 +368,46 @@ function dl(m) {
   return a;
 }
 function modCard(m, full) {
-  const c = el("div", full ? "mod" : "card mod pick"); if (!full) c.dataset.k = [m.name, m.cat, m.type, m.by].join(" ");
-  if (/^\/_blob\/[\w-]+$/.test(m.img || "")) { const i = el("img"); i.src = m.img; i.alt = m.name; i.loading = "lazy"; c.append(i); }
-  if (full && /^\/_blob\/[\w-]+$/.test(m.vid || "")) { const v = el("video"); v.src = m.vid; v.controls = true; v.preload = "metadata"; v.playsInline = true; c.append(v); }
-  if (m.star) c.append(el("span", "star", "⭐ مميز"));
-  c.append(el("h3", "", m.name), el("p", "muted", `${m.cat} • ${m.type} • ${m.game} • v${m.ver || "1.0"}`), el("p", full ? "" : "desc", m.desc || ""));
-  if (full) { if (m.inst) c.append(el("p", "", "📁 التنصيب: " + m.inst)); if (m.credit) c.append(el("p", "muted", "🙏 " + m.credit)); }
-  c.append(el("p", "muted", "بواسطة " + (m.by || "DZAIR V MODS")));
-  const d = dl(m); if (d) c.append(d);
+  const c = el("article", full ? "mod mod-detail" : "card mod pick");
+  if (!full) c.dataset.k = [m.name, m.cat, m.type, m.by, m.game].join(" ");
+  const hasImage = /^\/_blob\/[\w-]+$/.test(m.img || "");
+  if (hasImage) {
+    const media = el("div", "mod-cover");
+    const i = el("img"); i.src = m.img; i.alt = "صورة " + m.name; i.loading = "lazy";
+    media.append(i);
+    if (!full) media.append(el("span", "cover-hint", "عرض التفاصيل ↗"));
+    c.append(media);
+  } else if (!full) {
+    const cover = el("div", "mod-cover mod-placeholder");
+    cover.append(el("span", "placeholder-icon", "✦"), el("span", "placeholder-label", "SOHAIB DZ MOD"));
+    c.append(cover);
+  }
+  if (m.star) c.append(el("span", "star mod-featured", "⭐ مود مميز"));
+  c.append(el("div", "mod-card-body"));
+  const body = c.lastElementChild;
+  body.append(el("div", "mod-tags"));
+  const tags = body.lastElementChild;
+  tags.append(el("span", "mod-tag", m.cat || "عام"));
+  if (m.game) tags.append(el("span", "mod-tag muted-tag", m.game));
+  body.append(el("h3", "mod-title", m.name || "مود بدون اسم"));
+  body.append(el("p", "mod-version", (m.type || "مود") + "  •  الإصدار " + (m.ver || "1.0")));
+  body.append(el("p", full ? "mod-description" : "desc mod-description", m.desc || "ماكانش وصف متوفر لهذا المود حالياً."));
+  if (full && /^\/_blob\/[\w-]+$/.test(m.vid || "")) {
+    const v = el("video", "mod-video"); v.src = m.vid; v.controls = true; v.preload = "metadata"; v.playsInline = true; body.append(v);
+  }
+  if (full) {
+    const info = el("div", "mod-info-grid");
+    [["🎮 اللعبة",m.game || "GTA V"],["📦 النوع",m.type || "مود"],["🔢 الإصدار",m.ver || "1.0"],["👤 المطوّر",m.by || "SOHAIB DZ MOD"]].forEach(([k,v]) => {
+      const item=el("div","mod-info-item"); item.append(el("small","",k),el("b","",v)); info.append(item);
+    });
+    body.append(info);
+    if (m.inst) { const install=el("div","mod-install"); install.append(el("b","","📁 طريقة التنصيب"),el("p","",m.inst)); body.append(install); }
+    if (m.credit) body.append(el("p","mod-credit","🙏 الحقوق: "+m.credit));
+    if (m.at) body.append(el("p","mod-date","أضيف في "+new Date(m.at).toLocaleDateString("ar-DZ")));
+  } else {
+    const foot=el("div","mod-card-foot"); foot.append(el("span","mod-author","بواسطة "+(m.by || "SOHAIB DZ MOD")),el("span","mod-open","التفاصيل ←")); body.append(foot);
+  }
+  const d = dl(m); if (d) { d.classList.add("mod-download"); if (full) body.append(d); else { d.textContent="⬇ تحميل"; d.classList.add("compact-download"); body.append(d); } }
   if (!full) c.onclick = () => { $("mdB").replaceChildren(modCard(m, true)); $("mdD").showModal(); };
   return c;
 }
