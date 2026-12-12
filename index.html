@@ -260,7 +260,7 @@ $("pgX").onclick = () => $("pg").close(); $("dlX").onclick = () => $("dlD").clos
 applySite(); renderMods(); renderPages();
 
 let OWN = false;
-$(".login").forEach(b => b.onclick = () => { location.hash = "owner"; });
+$(".login").forEach(b => b.onclick = () => $("devD").showModal());
 $("dvC").replaceChildren(...CATS.map(c => el("option", "", c))); $("dvX").onclick = () => $("devD").close();
 $("dvCopy").onclick = async () => { const g = i => $(i).value.trim().slice(0, 200); if (!g("dvM")) return toast("اكتب اسم المود");
   const t = `🛠️ ${$("dvK").value}\nالاسم: ${g("dvN") || "-"}\nالمود: ${g("dvM")}\nالقسم: ${$("dvC").value}\nالرابط: ${g("dvL") || "-"}\nالوصف: ${g("dvD") || "-"}`;
@@ -354,9 +354,17 @@ function route(){const on=location.hash==="#owner";$("ownerPg").hidden=!on;docum
 addEventListener("hashchange",route);route();
 $("opImg").src=document.querySelector(".logo img").src;
 bootSupabase();
+// Theme switch: persisted across refreshes
 const mode = () => root.dataset.theme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
-const icon = () => $("theme").textContent = mode() == "dark" ? "☀️" : "🌙";
-$("theme").onclick = () => { root.dataset.theme = mode() == "dark" ? "light" : "dark"; icon(); }; icon();
+const icon = () => { $("theme").textContent = mode() === "dark" ? "☀️" : "🌙"; $("theme").title = mode() === "dark" ? "التبديل للوضع النهاري" : "التبديل للوضع الليلي"; };
+try { const savedTheme = localStorage.getItem("dzv-theme"); if (savedTheme === "dark" || savedTheme === "light") root.dataset.theme = savedTheme; } catch {}
+$("theme").onclick = () => {
+  const next = mode() === "dark" ? "light" : "dark";
+  root.dataset.theme = next;
+  try { localStorage.setItem("dzv-theme", next); } catch {}
+  icon();
+};
+icon();
 
 $("q").oninput = e => { const v = e.target.value.trim().toLowerCase(); let n = 0;
   $$("[data-k]").forEach(el => { const m = !v || (el.dataset.k + " " + el.textContent).toLowerCase().includes(v); el.hidden = !m; if (m && el.classList.contains("card")) n++; });
@@ -414,28 +422,35 @@ function show(id, n) {
   (function step(t) { const p = Math.min(1, Math.max(0, (t - t0) / 900)); e.textContent = Math.round(n * p).toLocaleString("en-US");
     if (p < 1 && e.dataset.n == n) requestAnimationFrame(step); })(t0);
 }
-// داخل claude.ai: قاعدة البيانات تاع الموقع. في استضافة خارجية: عداد Abacus المجاني.
-const inClaude = typeof claude != "undefined", NS = "https://abacus.jasoncameron.dev", SPACE = "dzair-v-mods-sohaibrsa";
-async function abacus(op, key) {
-  const r = await fetch(`${NS}/${op}/${SPACE}/${key}`); if (r.status == 404) return 0;
-  if (!r.ok) throw 0; return (await r.json()).value;
+// ===== Supabase live counters =====
+async function refreshCounters() {
+  try {
+    const {data,error}=await sb.from("site_counters").select("visits,downloads").eq("id",1).single();
+    if(error) throw error;
+    show("sVisits",Number(data.visits)||0);
+    show("sDl",Number(data.downloads)||0);
+  } catch {
+    $("sVisits").textContent="—";
+    $("sDl").textContent="—";
+  }
 }
-let chain = Promise.resolve();
-function track(field) {
-  return chain = chain.then(async () => {
-    const [db, user] = [await art("db"), await art("user")]; if (!db || !user) return;
-    if (field) try { const me = await user.id(), ref = db.doc("stats/" + me), cur = await ref.get(), x = cur.exists ? cur.data() : {};
-      await ref.set({v: x.v || 0, d: x.d || 0, [field]: (x[field] || 0) + 1}); } catch {}
-    const all = (await db.collection("stats").get()).docs.map(d => d.data());
-    show("sVisits", all.reduce((a, x) => a + (+x.v || 0), 0)); show("sDl", all.reduce((a, x) => a + (+x.d || 0), 0));
-  }).catch(() => {});
+async function bumpCounter(kind) {
+  try {
+    const {data,error}=await sb.rpc("increment_site_counter",{p_kind:kind});
+    if(error) throw error;
+    const row=Array.isArray(data)?data[0]:data;
+    if(row){show("sVisits",Number(row.visits)||0);show("sDl",Number(row.downloads)||0);}
+    else await refreshCounters();
+  } catch { await refreshCounters(); }
 }
-async function ext(op, key, id) { try { show(id, await abacus(op, key)); } catch {} }
-function countDl() { inClaude ? track("d") : ext(location.protocol == "https:" ? "hit" : "get", "downloads", "sDl"); }
-// زيارة وحدة لكل جلسة، باش التحديث المتكرر ما ينفخش الرقم
-let fresh = true; try { fresh = !sessionStorage.getItem("dzv-visit"); sessionStorage.setItem("dzv-visit", "1"); } catch {}
-if (inClaude) track(fresh ? "v" : null);
-else { ext(fresh && location.protocol == "https:" ? "hit" : "get", "visits", "sVisits"); ext("get", "downloads", "sDl"); }
+function countDl(){bumpCounter("downloads");}
+let freshVisit=true;
+try {
+  freshVisit=!sessionStorage.getItem("dzv-visit-v2");
+  if(freshVisit) sessionStorage.setItem("dzv-visit-v2","1");
+} catch {}
+refreshCounters();
+if(freshVisit && location.protocol==="https:") bumpCounter("visits");
 
 addEventListener("pointermove", e => { const c = e.target.closest && e.target.closest(".grid .card"); if (!c) return;
   const r = c.getBoundingClientRect(); c.style.setProperty("--mx", e.clientX - r.left + "px"); c.style.setProperty("--my", e.clientY - r.top + "px"); });
