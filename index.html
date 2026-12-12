@@ -186,8 +186,8 @@ h2::after{content:"";display:block;width:90px;height:4px;margin-top:4px;border-r
 <select id="amT" aria-label="النوع"><option>Add-On</option><option>Replace</option><option>ASI</option><option>.NET</option><option>LSPDFR</option><option>Other</option></select>
 <select id="amG" aria-label="نسخة اللعبة"><option>Legacy</option><option>Enhanced</option></select>
 <input id="amV" placeholder="الإصدار (مثال 1.0)" aria-label="الإصدار"><input id="amB" placeholder="صانع المود" aria-label="صانع المود">
-<input id="amD" placeholder="وصف قصير" aria-label="وصف"><input id="amInst" placeholder="طريقة التنصيب (مثال: mods/x64e/levels/gta5/vehicles.rpf)" aria-label="طريقة التنصيب"><input id="amCr" placeholder="شكر / الموديل الأصلي (اختياري)" aria-label="شكر"><input id="amL" dir="ltr" placeholder="رابط التحميل https://" aria-label="رابط التحميل">
-<label class="f" for="amI">صورة المود (من جهازك)</label><input id="amI" type="file" accept="image/*"><label class="f" for="amVid">فيديو معاينة (اختياري، من جهازك)</label><input id="amVid" type="file" accept="video/*"><p class="muted">ملف المود نفسه (ZIP/RAR) ما ينرفعش هنا. ارفعو على Mediafire أو Drive أو Mega وحط الرابط تحت.</p><label class="f"><input id="amS" type="checkbox" style="width:auto"> مود مميز ⭐</label>
+<input id="amD" placeholder="وصف قصير" aria-label="وصف"><input id="amInst" placeholder="طريقة التنصيب (مثال: mods/x64e/levels/gta5/vehicles.rpf)" aria-label="طريقة التنصيب"><input id="amCr" placeholder="شكر / الموديل الأصلي (اختياري)" aria-label="شكر"><label class="f" for="amFile">ملف المود للتحميل (من الكمبيوتر)</label><input id="amFile" type="file" accept=".zip,.rar,.7z,.7zip,.asi,.dll,.oiv,.ytd,.ydd,.ymap,.yft,.rpf" aria-label="ملف المود"><p class="muted">أقصى حجم حالياً 50MB. تقدر كذلك تستعمل رابط تحميل خارجي إذا ما اخترتش ملف.</p><input id="amL" dir="ltr" placeholder="رابط تحميل خارجي https:// (اختياري)" aria-label="رابط التحميل">
+<label class="f" for="amI">صورة المود (من جهازك)</label><input id="amI" type="file" accept="image/*"><label class="f" for="amVid">فيديو معاينة (اختياري، من جهازك)</label><input id="amVid" type="file" accept="video/*"><p class="muted">الملف المختار يتحفظ في تخزين الموقع، ورابطه يولي متاح للتحميل للزوار.</p><label class="f"><input id="amS" type="checkbox" style="width:auto"> مود مميز ⭐</label>
 <div class="btns"><button class="btn fill" id="amAdd">زيد المود</button></div></details>
 <details><summary>⚙️ إعدادات الموقع</summary><input id="asT" placeholder="اسم الموقع" aria-label="اسم الموقع"><input id="asG" placeholder="الوصف تحت العنوان" aria-label="الوصف">
 <input id="asD" dir="ltr" placeholder="رابط Discord" aria-label="رابط Discord"><input id="asY" dir="ltr" placeholder="رابط اليوتيوب" aria-label="رابط اليوتيوب">
@@ -326,12 +326,25 @@ $("adX").onclick=()=>$("admin").close();
 $("pub").onclick=async()=>{try{$("pub").disabled=true;await saveRemoteData();}catch(e){$("pub").disabled=false;toast("ما قدرناش نحفظو. تأكد من SQL وصلاحية المدير.");}};
 $("bk").onclick=()=>{const blob=new Blob([JSON.stringify(D,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="dzair-v-mods-backup.json";a.click();URL.revokeObjectURL(url);};
 $("amC").replaceChildren(...CATS.map(c=>el("option","",c)));
+async function uploadModFile(file){
+ if(!file)return "";if(file.size>50*1024*1024)throw new Error("حجم الملف يفوت 50MB.");
+ const ext=(file.name.split(".").pop()||"").toLowerCase();const allowed=["zip","rar","7z","7zip","asi","dll","oiv","ytd","ydd","ymap","yft","rpf"];
+ if(!allowed.includes(ext))throw new Error("نوع الملف غير مدعوم. استعمل ZIP أو RAR أو 7Z أو ملف مود معروف.");
+ const clean=file.name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]/g,"_").slice(-100)||"mod."+ext;
+ const path="mods/"+Date.now()+"-"+crypto.randomUUID()+"-"+clean;
+ const {error}=await sb.storage.from("mods").upload(path,file,{cacheControl:"3600",upsert:false,contentType:file.type||"application/octet-stream"});
+ if(error)throw error;const {data}=sb.storage.from("mods").getPublicUrl(path);return data.publicUrl;
+}
 $("amAdd").onclick=async()=>{
  const g=i=>$(i).value.trim().slice(0,500);if(!g("amN"))return toast("اكتب اسم المود");
- const link=safe(g("amL"));if(g("amL")&&!link)return toast("رابط التحميل لازم يبدأ بـ https://");
- D.mods.push({id:crypto.randomUUID(),name:g("amN"),cat:$("amC").value,type:$("amT").value,game:$("amG").value,ver:g("amV"),by:g("amB"),desc:g("amD"),link,inst:g("amInst"),credit:g("amCr"),img:"",vid:"",star:$("amS").checked,at:Date.now()});
- ["amN","amV","amB","amD","amL","amInst","amCr"].forEach(i=>$(i).value="");$("amS").checked=false;mark();
- try{await saveRemoteData();toast("تزاد المود وتخزّن ✅");}catch{toast("تزاد محلياً؛ راجع إعداد قاعدة البيانات.");}
+ const selected=$("amFile").files[0];const external=safe(g("amL"));if(g("amL")&&!external)return toast("رابط التحميل لازم يبدأ بـ https://");if(!selected&&!external)return toast("اختار ملف من الكمبيوتر أو حط رابط تحميل.");
+ const b=$("amAdd");b.disabled=true;b.textContent="جاري رفع الملف...";
+ try{
+  const link=selected?await uploadModFile(selected):external;
+  D.mods.push({id:crypto.randomUUID(),name:g("amN"),cat:$("amC").value,type:$("amT").value,game:$("amG").value,ver:g("amV"),by:g("amB"),desc:g("amD"),link,inst:g("amInst"),credit:g("amCr"),img:"",vid:"",star:$("amS").checked,at:Date.now()});
+  await saveRemoteData();["amN","amV","amB","amD","amL","amInst","amCr"].forEach(i=>$(i).value="");$("amFile").value="";$("amS").checked=false;mark();toast("ترفع الملف وتزاد المود بنجاح ✅");
+ }catch(e){toast(e.message||"فشل رفع الملف أو حفظ المود.");}
+ finally{b.disabled=false;b.textContent="زيد المود";}
 };
 $("asSave").onclick=()=>{Object.assign(S,{title:$("asT").value.trim()||S.title,tagline:$("asG").value.trim(),discord:$("asD").value.trim(),youtube:$("asY").value.trim(),banner:$("asB").value.trim()});D.site=S;applySite();mark();toast("تبدلت الإعدادات؛ اضغط نشر التغييرات.");};
 $("apAdd").onclick=()=>{const title=$("apT").value.trim();if(!title)return toast("اكتب عنوان الصفحة");D.pages.push({id:crypto.randomUUID(),title,body:$("apB").value});$("apT").value="";$("apB").value="";mark();toast("تزادت الصفحة؛ اضغط نشر التغييرات.");};
