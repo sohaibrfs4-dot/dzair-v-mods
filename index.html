@@ -270,7 +270,7 @@ const SUPABASE_URL="https://wunpojgwjmusqpjkgjzu.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_rPqXBPdrSbsl5VDCL3Gujg_sppGylpO";
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const btn=(t,f)=>{const b=el("button","ico",t);b.onclick=f;return b;};
-let OWN=false,currentUser=null,aiHistory=[],aiBusy=false;
+let currentUser=null,aiHistory=[],aiBusy=false;
 function mark(){dirty=true;$("pub").disabled=false;renderMods();renderPages();drawList();}
 function drawList(){
  const L=$("adList");L.replaceChildren();
