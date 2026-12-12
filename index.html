@@ -405,8 +405,8 @@ function modCard(m, full) {
   body.append(el("h3", "mod-title", m.name || "مود بدون اسم"));
   body.append(el("p", "mod-version", (m.type || "مود") + "  •  الإصدار " + (m.ver || "1.0")));
   body.append(el("p", full ? "mod-description" : "desc mod-description", m.desc || "ماكانش وصف متوفر لهذا المود حالياً."));
-  if (full && /^\/_blob\/[\w-]+$/.test(m.vid || "")) {
-    const v = el("video", "mod-video"); v.src = m.vid; v.controls = true; v.preload = "metadata"; v.playsInline = true; body.append(v);
+  if (full && https(m.vid)) {
+    const v = el("video", "mod-video"); v.src = https(m.vid); v.controls = true; v.preload = "metadata"; v.playsInline = true; body.append(v);
   }
   if (full) {
     const info = el("div", "mod-info-grid");
