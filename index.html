@@ -96,6 +96,102 @@ dialog input,dialog select{margin-bottom:8px}dialog details{padding:12px;margin-
 .stats span{font-weight:700;font-size:clamp(.8rem,2.6vw,1rem)}
 h2::after{content:"";display:block;width:90px;height:4px;margin-top:4px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--accent2) 0 18px,transparent 18px 28px)}
 .grid .card{background-image:radial-gradient(220px circle at var(--mx,-300px) var(--my,-300px),#b14cff33,transparent 70%)}
+
+/* ===== SOHAIB DZ MOD — Ultimate visual refresh (preserves existing app logic) ===== */
+:root{
+ --bg:#080710;--card:#13111f;--text:#f7f3ff;--muted:#aaa1bd;
+ --accent:#a855f7;--accent2:#ec4899;--line:#302642;--nav:#090713d9;
+ --surface:rgba(22,17,35,.78);--glow:rgba(168,85,247,.22);
+}
+body{
+ background:
+  radial-gradient(ellipse at 12% 8%,rgba(168,85,247,.13),transparent 34rem),
+  radial-gradient(ellipse at 88% 34%,rgba(236,72,153,.08),transparent 30rem),
+  var(--bg);
+}
+.wrap{max-width:1180px}
+nav{padding:13px max(20px,calc((100vw - 1180px)/2));border-bottom-color:#ffffff12;box-shadow:0 12px 40px #0002}
+nav .brand{font-size:1.04rem;letter-spacing:1.5px}
+nav img{border:1px solid #ffffff35;box-shadow:0 0 24px #a855f766}
+.links{align-items:center;gap:20px}
+.links a{font-size:.93rem;transition:color .2s,transform .2s}
+.links a:hover{transform:translateY(-2px)}
+header{padding:clamp(58px,8vw,105px) 0 56px;isolation:isolate}
+header::before,header::after{opacity:.24;filter:blur(115px)}
+.hero{gap:clamp(30px,6vw,82px)}
+.hero>div:first-child{max-width:650px}
+h1{letter-spacing:-1.5px;text-shadow:0 12px 45px #a855f722}
+#type{color:#e9d5ff}
+.logo{width:min(420px,78vw);filter:drop-shadow(0 25px 60px #a855f733)}
+.logo img{border:1px solid #ffffff28}
+.btn{border-radius:14px;padding:12px 24px;font-weight:900;letter-spacing:.1px}
+.fill{background:linear-gradient(110deg,#7c3aed,#a855f7 52%,#db2777);box-shadow:0 10px 28px #9333ea35}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 34px #a855f755}
+.ico{border-radius:13px;background:var(--surface);backdrop-filter:blur(12px);transition:.2s}
+.ico:hover{border-color:var(--accent);transform:translateY(-2px)}
+section{padding:clamp(42px,6vw,76px) 0}
+h2{font-size:clamp(1.55rem,3vw,2.15rem);letter-spacing:-.4px}
+.sub{max-width:760px;color:var(--muted)}
+.grid{gap:20px}
+.card,details{
+ background:linear-gradient(145deg,rgba(29,22,43,.94),rgba(16,13,26,.94));
+ border:1px solid #ffffff12;border-radius:22px;padding:23px;
+ box-shadow:0 12px 36px #0002;backdrop-filter:blur(12px);
+}
+.card{position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,#ffffff0b,transparent 42%)}
+.card:hover{transform:translateY(-5px);border-color:#a855f788;box-shadow:0 22px 48px -24px #a855f7aa}
+.grid.mods{grid-template-columns:repeat(auto-fill,minmax(min(100%,275px),1fr));gap:22px}
+.mod img,.mod video{border:1px solid #ffffff18;border-radius:15px;transition:transform .35s,filter .35s}
+.mod:hover img{transform:scale(1.015);filter:saturate(1.12)}
+.mod h3{font-size:1.12rem}
+.mod .desc{color:var(--muted);line-height:1.9}
+.chip{border-radius:999px;padding:6px 16px;background:#a855f710;border-color:#a855f755;transition:.2s}
+.chip:hover,.chip.on{background:linear-gradient(100deg,#9333ea,#c026d3);border-color:transparent;color:#fff;transform:translateY(-1px)}
+input,select{border-radius:14px;background:#0d0a16;border-color:#ffffff20;min-height:48px}
+input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #a855f722;outline:none}
+#q{padding:14px 18px}
+.stats{gap:18px;padding:clamp(22px,4vw,38px);border-radius:26px;background:linear-gradient(125deg,#211238,#32134b 55%,#45133f);box-shadow:0 24px 65px -32px #a855f7aa}
+.stats b{color:#f5d0fe;text-shadow:0 0 28px #e879f966}
+.stats span{color:#f5eaff}
+.track{height:10px;border:1px solid #ffffff12}
+#fill{border-radius:10px}
+.two{gap:22px}
+.team{padding:clamp(20px,4vw,36px);border-radius:26px;background:linear-gradient(135deg,#1b1428,#100d19)}
+.join{border-radius:30px;background:linear-gradient(135deg,#1c1230,#24102b);padding:clamp(28px,5vw,54px);box-shadow:0 25px 70px -40px #c026d3aa}
+.marquee{border-radius:0;margin-inline:calc((1180px - 100vw)/2);padding:11px 0;box-shadow:0 10px 35px #9333ea22}
+footer{border-top:1px solid #ffffff10;margin-top:40px;padding-top:38px}
+#toast{border:1px solid #ffffff35;box-shadow:0 12px 36px #0006}
+dialog{border-radius:24px;box-shadow:0 28px 100px #0009;backdrop-filter:blur(18px)}
+dialog .btn{margin:4px}
+#banner{border-radius:0 0 18px 18px}
+#ownerPg{background:radial-gradient(ellipse at top,#29133f,var(--bg) 60%)}
+#opAct .btn{border-radius:13px}
+#bar{height:3px}
+#glow{opacity:.65}
+::selection{background:#a855f766;color:#fff}
+@media(max-width:800px){
+ .wrap{padding-inline:17px}
+ nav{padding:10px 16px}
+ header{padding-top:48px}
+ .hero{gap:26px}
+ .logo{width:min(310px,72vw)}
+ .stats{gap:8px;padding:20px 8px}
+ .stats b{font-size:clamp(2rem,10vw,3.2rem)}
+}
+@media(max-width:520px){
+ .wrap{padding-inline:15px}
+ .btn{padding:11px 18px}
+ .card,details{padding:18px;border-radius:18px}
+ .grid{gap:13px}
+ .stats{grid-template-columns:1fr;gap:15px}
+ .stats>div{padding:6px 0;border-bottom:1px solid #ffffff18}
+ .stats>div:last-child{border-bottom:0}
+ .team{gap:18px}
+}
+@media(hover:none){.card:hover,.btn:hover{transform:none;box-shadow:none}}
+@media(prefers-reduced-motion:reduce){.card,.btn,.ico,.mod img{transition:none!important}}
+
 </style>
 </head>
 <body>
