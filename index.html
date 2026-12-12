@@ -265,7 +265,7 @@ $("dvC").replaceChildren(...CATS.map(c => el("option", "", c))); $("dvX").onclic
 $("dvCopy").onclick = async () => { const g = i => $(i).value.trim().slice(0, 200); if (!g("dvM")) return toast("اكتب اسم المود");
   const t = `🛠️ ${$("dvK").value}\nالاسم: ${g("dvN") || "-"}\nالمود: ${g("dvM")}\nالقسم: ${$("dvC").value}\nالرابط: ${g("dvL") || "-"}\nالوصف: ${g("dvD") || "-"}`;
   try { await navigator.clipboard.writeText(t); toast("تنسخ ✅ الصقو في تذكرة Discord"); } catch { toast("ما تنسخش، جرب مرة أخرى"); } };
-// ===== Supabase auth + admin dashboard + SR IA =====
+// ===== Supabase auth + admin dashboard + SR AI 2 =====
 const SUPABASE_URL="https://wunpojgwjmusqpjkgjzu.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_rPqXBPdrSbsl5VDCL3Gujg_sppGylpO";
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
@@ -351,14 +351,14 @@ $("apAdd").onclick=()=>{const title=$("apT").value.trim();if(!title)return toast
 $("auQ").disabled=true;$("auQ").placeholder="إدارة الرتب تتم من قاعدة البيانات لأمان الحسابات";$("auRes").textContent="ترقية الحسابات تتم من Supabase SQL فقط، وما نسمحوش بترقية ذاتية من الموقع.";$("auList").textContent="صلاحيات الحسابات محمية بسياسات قاعدة البيانات.";
 async function initSRIA(){
  $("ia").hidden=false;
- $("ia").onclick=()=>{$("iaD").showModal();$("iaQ").replaceChildren(...["كيفاش ننصب مود؟","اللعبة راهي تكراشي","واش كاين في المكتبة؟","اشرحلي LSPDFR"].map(t=>{const c=el("button","chip",t);c.onclick=()=>{$("iaI").value=t;$("iaGo").click();};return c;}));if(!$("iaM").children.length)$("iaM").append(el("div","msg bot","سلام 👋 أنا SR IA تاع DZAIR V MODS. نعاونك في مودات GTA V وLSPDFR."));};
+ $("ia").onclick=()=>{$("iaD").showModal();$("iaQ").replaceChildren(...["GTA V راهي تكراشي، كيفاش نحلها؟","كيفاش نثبت مود LSPDFR؟","عندي مشكل في Windows","كيفاش نحل خطأ في موقعي؟","اشرحلي OpenIV للمبتدئين"].map(t=>{const c=el("button","chip",t);c.onclick=()=>{$("iaI").value=t;$("iaGo").click();};return c;}));if(!$("iaM").children.length)$("iaM").append(el("div","msg bot","سلام 👋 أنا SR AI 2، مساعدك الذكي. نعاونك في GTA V وLSPDFR والكمبيوتر وWindows والبرامج ومشاكل المواقع."));};
  $("iaX").onclick=()=>$("iaD").close();$("iaI").onkeydown=e=>{if(e.key==="Enter")$("iaGo").click();};
  $("iaGo").onclick=async()=>{
   const q=$("iaI").value.trim().slice(0,700);if(!q||aiBusy)return;aiBusy=true;$("iaGo").disabled=true;$("iaI").value="";
-  $("iaM").append(el("div","msg me",q));const reply=el("div","msg bot","SR IA راهي تفكر...");$("iaM").append(reply);$("iaM").scrollTop=1e9;
+  $("iaM").append(el("div","msg me",q));const reply=el("div","msg bot","SR AI 2 راهي تفكر...");$("iaM").append(reply);$("iaM").scrollTop=1e9;
   try{const {data,error}=await sb.functions.invoke("sr-ia",{body:{message:q,history:aiHistory.slice(-6),mods:D.mods.map(m=>({name:m.name,category:m.cat,description:m.desc||""})).slice(0,80),discord:S.discord}});
    if(error)throw error;reply.textContent=(data&&data.reply)||"ما وصلنيش رد واضح. عاود السؤال.";aiHistory.push({role:"user",content:q},{role:"assistant",content:reply.textContent});
-  }catch(e){reply.textContent="SR IA ما راهيش متصلة حالياً. لازم تنشر Edge Function وتضيف مفتاح الذكاء الاصطناعي في Secrets.";}
+  }catch(e){reply.textContent=(e?.message||"") + " — SR AI 2 ما قدرتش تتصل بالخدمة. عاود بعد قليل أو افتح تذكرة Discord.";}
   finally{aiBusy=false;$("iaGo").disabled=false;$("iaM").scrollTop=1e9;}
  };
 }
