@@ -383,10 +383,10 @@ function dl(m) {
 function modCard(m, full) {
   const c = el("article", full ? "mod mod-detail" : "card mod pick");
   if (!full) c.dataset.k = [m.name, m.cat, m.type, m.by, m.game].join(" ");
-  const hasImage = /^\/_blob\/[\w-]+$/.test(m.img || "");
+  const imageUrl = https(m.img);\n  const hasImage = !!imageUrl;
   if (hasImage) {
     const media = el("div", "mod-cover");
-    const i = el("img"); i.src = m.img; i.alt = "صورة " + m.name; i.loading = "lazy";
+    const i = el("img"); i.src = imageUrl; i.alt = "صورة " + m.name; i.loading = "lazy";
     media.append(i);
     if (!full) media.append(el("span", "cover-hint", "عرض التفاصيل ↗"));
     c.append(media);
@@ -509,24 +509,33 @@ $("adX").onclick=()=>$("admin").close();
 $("pub").onclick=async()=>{try{$("pub").disabled=true;await saveRemoteData();}catch(e){$("pub").disabled=false;toast("ما قدرناش نحفظو. تأكد من SQL وصلاحية المدير.");}};
 $("bk").onclick=()=>{const blob=new Blob([JSON.stringify(D,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="dzair-v-mods-backup.json";a.click();URL.revokeObjectURL(url);};
 $("amC").replaceChildren(...CATS.map(c=>el("option","",c)));
-async function uploadModFile(file){
- if(!file)return "";if(file.size>50*1024*1024)throw new Error("حجم الملف يفوت 50MB.");
- const ext=(file.name.split(".").pop()||"").toLowerCase();const allowed=["zip","rar","7z","7zip","asi","dll","oiv","ytd","ydd","ymap","yft","rpf"];
- if(!allowed.includes(ext))throw new Error("نوع الملف غير مدعوم. استعمل ZIP أو RAR أو 7Z أو ملف مود معروف.");
- const clean=file.name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]/g,"_").slice(-100)||"mod."+ext;
- const path="mods/"+Date.now()+"-"+crypto.randomUUID()+"-"+clean;
+async function uploadModFile(file,kind="mod"){
+ if(!file)return "";
+ const image=kind==="image",video=kind==="video";
+ const limit=image?10*1024*1024:video?100*1024*1024:50*1024*1024;
+ if(file.size>limit)throw new Error(image?"الصورة لازم تكون أقل من 10MB.":video?"الفيديو لازم يكون أقل من 100MB.":"حجم ملف المود يفوت 50MB.");
+ const ext=(file.name.split(".").pop()||"").toLowerCase();
+ const allowed=image?["jpg","jpeg","png","webp","gif"]:video?["mp4","webm","mov"]:["zip","rar","7z","7zip","asi","dll","oiv","ytd","ydd","ymap","yft","rpf"];
+ if(!allowed.includes(ext))throw new Error(image?"صيغة الصورة غير مدعومة. استعمل JPG أو PNG أو WEBP.":video?"صيغة الفيديو غير مدعومة. استعمل MP4 أو WEBM أو MOV.":"نوع الملف غير مدعوم. استعمل ZIP أو RAR أو 7Z أو ملف مود معروف.");
+ const clean=file.name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]/g,"_").slice(-100)||("upload."+ext);
+ const path=(image?"images/":video?"videos/":"mods/")+Date.now()+"-"+crypto.randomUUID()+"-"+clean;
  const {error}=await sb.storage.from("mods").upload(path,file,{cacheControl:"3600",upsert:false,contentType:file.type||"application/octet-stream"});
- if(error)throw error;const {data}=sb.storage.from("mods").getPublicUrl(path);return data.publicUrl;
+ if(error)throw error;
+ const {data}=sb.storage.from("mods").getPublicUrl(path);
+ return data.publicUrl;
 }
 $("amAdd").onclick=async()=>{
  const g=i=>$(i).value.trim().slice(0,500);if(!g("amN"))return toast("اكتب اسم المود");
- const selected=$("amFile").files[0];const external=safe(g("amL"));if(g("amL")&&!external)return toast("رابط التحميل لازم يبدأ بـ https://");if(!selected&&!external)return toast("اختار ملف من الكمبيوتر أو حط رابط تحميل.");
- const b=$("amAdd");b.disabled=true;b.textContent="جاري رفع الملف...";
+ const selected=$("amFile").files[0],image=$("amI").files[0],video=$("amVid").files[0];
+ const external=safe(g("amL"));if(g("amL")&&!external)return toast("رابط التحميل لازم يبدأ بـ https://");if(!selected&&!external)return toast("اختار ملف من الكمبيوتر أو حط رابط تحميل.");
+ const b=$("amAdd");b.disabled=true;b.textContent="جاري رفع الملفات...";
  try{
-  const link=selected?await uploadModFile(selected):external;
-  D.mods.push({id:crypto.randomUUID(),name:g("amN"),cat:$("amC").value,type:$("amT").value,game:$("amG").value,ver:g("amV"),by:g("amB"),desc:g("amD"),link,inst:g("amInst"),credit:g("amCr"),img:"",vid:"",star:$("amS").checked,at:Date.now()});
-  await saveRemoteData();["amN","amV","amB","amD","amL","amInst","amCr"].forEach(i=>$(i).value="");$("amFile").value="";$("amS").checked=false;mark();toast("ترفع الملف وتزاد المود بنجاح ✅");
- }catch(e){toast(e.message||"فشل رفع الملف أو حفظ المود.");}
+  const link=selected?await uploadModFile(selected,"mod"):external;
+  const img=image?await uploadModFile(image,"image"):"";
+  const vid=video?await uploadModFile(video,"video"):"";
+  D.mods.push({id:crypto.randomUUID(),name:g("amN"),cat:$("amC").value,type:$("amT").value,game:$("amG").value,ver:g("amV"),by:g("amB"),desc:g("amD"),link,inst:g("amInst"),credit:g("amCr"),img,vid,star:$("amS").checked,at:Date.now()});
+  await saveRemoteData();["amN","amV","amB","amD","amL","amInst","amCr"].forEach(i=>$(i).value="");["amFile","amI","amVid"].forEach(i=>$(i).value="");$("amS").checked=false;mark();toast("ترفع المود والصورة والفيديو وتزاد بنجاح ✅");
+ }catch(e){toast(e.message||"فشل رفع الملفات أو حفظ المود.");}
  finally{b.disabled=false;b.textContent="زيد المود";}
 };
 $("asSave").onclick=()=>{Object.assign(S,{title:$("asT").value.trim()||S.title,tagline:$("asG").value.trim(),discord:$("asD").value.trim(),youtube:$("asY").value.trim(),banner:$("asB").value.trim()});D.site=S;applySite();mark();toast("تبدلت الإعدادات؛ اضغط نشر التغييرات.");};
