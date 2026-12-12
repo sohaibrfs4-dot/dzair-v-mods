@@ -203,7 +203,7 @@ h2::after{content:"";display:block;width:90px;height:4px;margin-top:4px;border-r
 <input id="dvN" placeholder="اسمك أو لقبك" aria-label="اسمك"><input id="dvM" placeholder="اسم المود" aria-label="اسم المود"><select id="dvC" aria-label="القسم"></select>
 <input id="dvL" dir="ltr" placeholder="رابط المود أو أعمالك https://" aria-label="الرابط"><input id="dvD" placeholder="وصف قصير" aria-label="وصف">
 <div class="btns"><button class="btn fill" id="dvCopy">انسخ الطلب 📋</button><button class="btn discord">افتح Discord</button><button class="btn" id="dvX">إغلاق</button></div></dialog>
-<dialog id="iaD"><h2>🤖 SR AI</h2><p class="muted">مساعد DZAIR V MODS: يجاوبك على التنصيب والمشاكل والمودات.</p><div id="iaQ" class="btns"></div><div id="iaM" aria-live="polite"></div><input id="iaI" placeholder="اكتب سؤالك..." aria-label="سؤالك لـ SR AI"><div class="btns"><button class="btn fill" id="iaGo">ابعث</button><button class="btn" id="iaX">إغلاق</button></div></dialog>
+<dialog id="iaD"><h2>🤖 SR AI</h2><p class="muted">مساعد DZAIR V MODS: يجاوبك على التنصيب والمشاكل والمودات.</p><p class="muted">ما تبعثش كلمات مرور أو معلومات شخصية. خدمة الذكاء الاصطناعي تعالج الرسائل عبر Google Gemini؛ في المستوى المجاني قد تُستخدم البيانات لتحسين خدمات Google.</p><div id="iaQ" class="btns"></div><div id="iaM" aria-live="polite"></div><input id="iaI" placeholder="اكتب سؤالك..." aria-label="سؤالك لـ SR AI"><div class="btns"><button class="btn fill" id="iaGo">ابعث</button><button class="btn" id="iaX">إغلاق</button></div></dialog>
 <dialog id="subD"><h2>📤 اقترح مود</h2><input id="sbN" placeholder="اسم المود" aria-label="اسم المود"><select id="sbC" aria-label="القسم"></select><input id="sbL" dir="ltr" placeholder="رابط التحميل https://" aria-label="رابط التحميل"><input id="sbD" placeholder="وصف قصير" aria-label="وصف"><div class="btns"><button class="btn fill" id="sbGo">ابعث للمدير</button><button class="btn" id="sbX">إغلاق</button></div></dialog>
 <div id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -260,7 +260,7 @@ $("pgX").onclick = () => $("pg").close(); $("dlX").onclick = () => $("dlD").clos
 applySite(); renderMods(); renderPages();
 
 let OWN = false;
-$$(".login").forEach(b => b.onclick = () => OWN ? (location.hash = "owner") : $("devD").showModal());
+$(".login").forEach(b => b.onclick = () => { location.hash = "owner"; });
 $("dvC").replaceChildren(...CATS.map(c => el("option", "", c))); $("dvX").onclick = () => $("devD").close();
 $("dvCopy").onclick = async () => { const g = i => $(i).value.trim().slice(0, 200); if (!g("dvM")) return toast("اكتب اسم المود");
   const t = `🛠️ ${$("dvK").value}\nالاسم: ${g("dvN") || "-"}\nالمود: ${g("dvM")}\nالقسم: ${$("dvC").value}\nالرابط: ${g("dvL") || "-"}\nالوصف: ${g("dvD") || "-"}`;
